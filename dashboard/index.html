@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>Quantum | Dashboard</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	
+	<link href="assets/css/app.min.css" rel="stylesheet" />
+	<link href="assets/plugins/jvectormap-next/jquery-jvectormap.css" rel="stylesheet" />
+</head>
+<body >
+	<div id="loader" class="app-loader">
+		<div class="d-flex align-items-center">
+			<div class="app-loader-circle"></div>
+			<div class="app-loader-text">LOADING...</div>
+		</div>
+	</div>
+	<div id="app" class="app">
+		
+		<div id="header-placeholder"></div>
+		<div id="sidebar-placeholder"></div>
+		
+		<button class="app-sidebar-mobile-backdrop" data-toggle-target=".app" data-toggle-class="app-sidebar-mobile-toggled"></button>
+		
+		<div id="content" class="app-content p-3">
+			<div class="row g-2">
+				<div id="stats-cards-placeholder" class="contents"></div>
+				<div id="traffic-analytics-placeholder" class="contents"></div>
+				<div class="col-xl-4">
+					<div class="row gy-2">
+						<div id="security-settings-placeholder" class="contents"></div>
+						<div id="threat-detection-placeholder" class="contents"></div>
+					</div>
+				</div>
+				<div id="business-metrics-placeholder" class="contents"></div>
+				<div id="sales-performance-placeholder" class="contents"></div>
+				<div id="operational-overview-placeholder" class="contents"></div>
+				<div id="sales-social-placeholder" class="contents"></div>
+				<div id="top-products-placeholder" class="contents"></div>
+				<div id="marketing-campaign-placeholder" class="contents"></div>
+			</div>
+		</div>
+		<a href="#" data-toggle="scroll-to-top" class="btn-scroll-top fade"><iconify-icon icon="material-symbols-light:keyboard-arrow-up"></iconify-icon></a>
+		<div class="app-theme-panel">
+			<div class="app-theme-panel-container">
+				<a href="#" data-toggle="theme-panel-expand" class="app-theme-toggle-btn"><iconify-icon icon="ph:gear-duotone"></iconify-icon></a>
+				<div class="app-theme-panel-content">
+					<div class="fs-10px fw-semibold text-white">THEME COLOR</div>
+					<div class="fs-9px lh-sm mb-2 text-white text-opacity-75">Choose your favorite theme color</div>
+					<div class="app-theme-list">
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-pink" data-theme-class="theme-pink" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-red" data-theme-class="theme-red" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-warning" data-theme-class="theme-warning" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-yellow" data-theme-class="theme-yellow" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-lime" data-theme-class="theme-lime" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-green" data-theme-class="theme-green" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item active"><a href="#" class="app-theme-list-link bg-teal" data-theme-class="" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-info" data-theme-class="theme-info"  data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-primary" data-theme-class="theme-primary"  data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-indigo" data-theme-class="theme-indigo" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-purple" data-theme-class="theme-purple" data-toggle="theme-selector"></a></div>
+						<div class="app-theme-list-item"><a href="#" class="app-theme-list-link bg-white" data-theme-class="theme-white" data-toggle="theme-selector"></a></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+	<script src="assets/js/app.min.js"></script>
+	<script>
+		const loadScript = (src) => {
+			return new Promise((resolve, reject) => {
+				const script = document.createElement('script');
+				script.src = src;
+				script.onload = () => resolve(script);
+				script.onerror = () => reject(new Error(`Script load error for ${src}`));
+				document.body.appendChild(script);
+			});
+		};
+
+		const fetchComponent = (url) => {
+			return fetch(url).then(response => response.ok ? response.text() : Promise.reject(`Failed to load ${url}`));
+		};
+
+		document.addEventListener("DOMContentLoaded", () => {
+			const components = [
+				{ id: "header-placeholder", url: "components/header.html" },
+				{ id: "sidebar-placeholder", url: "components/sidebar.html" },
+				{ id: "stats-cards-placeholder", url: "components/stats-cards.html" },
+				{ id: "traffic-analytics-placeholder", url: "components/traffic-analytics.html" },
+				{ id: "security-settings-placeholder", url: "components/security-settings.html" },
+				{ id: "threat-detection-placeholder", url: "components/threat-detection.html" },
+				{ id: "business-metrics-placeholder", url: "components/business-metrics.html" },
+				{ id: "sales-performance-placeholder", url: "components/sales-performance.html" },
+				{ id: "operational-overview-placeholder", url: "components/operational-overview.html" },
+				{ id: "sales-social-placeholder", url: "components/sales-social.html" },
+				{ id: "top-products-placeholder", url: "components/top-products.html" },
+				{ id: "marketing-campaign-placeholder", url: "components/marketing-campaign.html" }
+			];
+
+			// 1. Cargar todos los componentes HTML
+			Promise.all(components.map(c => fetchComponent(c.url)))
+				.then(htmlContents => {
+					htmlContents.forEach((html, index) => {
+						const placeholder = document.getElementById(components[index].id);
+						if (placeholder) placeholder.outerHTML = html;
+					});
+
+					// 2. AHORA, cargar los scripts de los plugins EN ORDEN
+					//    Se usa el vendor.min.js local que ya tienes.
+					return loadScript("assets/js/vendor.min.js");
+				})
+				.then(() => loadScript("assets/plugins/jvectormap-next/jquery-jvectormap.min.js"))
+				.then(() => loadScript("assets/plugins/jvectormap-content/world-mill.js"))
+				.then(() => loadScript("assets/plugins/apexcharts/dist/apexcharts.min.js"))
+				.then(() => loadScript("assets/js/demo/dashboard.demo.js")) // El último en cargar
+				.catch(error => {
+					console.error("Falló la carga de componentes o scripts:", error);
+				});
+		});
+	</script>
+</body>
+</html>
